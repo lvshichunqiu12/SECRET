@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>我们的路</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <canvas id="game" aria-label="我们的路"></canvas>
+
+      <section class="start-screen" id="startScreen">
+        <div class="start-copy">
+          <p class="eyebrow">生日快乐</p>
+          <h1>我们的路</h1>
+          <p>从第一张合影，走到每一个有你的明天。</p>
+          <button class="primary-action" id="startButton" type="button">开始旅程</button>
+        </div>
+      </section>
+
+      <div class="hud" id="hud">
+        <div class="memory-count"><span id="openedCount">0</span>/8</div>
+        <div class="memory-strip" id="memoryStrip"></div>
+      </div>
+
+      <div class="near-chest" id="nearChest">
+        <button id="openChestButton" type="button" aria-label="打开宝箱">打开</button>
+      </div>
+
+      <section class="memory-modal" id="memoryModal" aria-modal="true" role="dialog">
+        <div class="memory-card">
+          <div class="photo-wrap">
+            <img id="memoryPhoto" alt="" />
+          </div>
+          <div class="memory-text">
+            <p class="memory-step" id="memoryStep"></p>
+            <h2 id="memoryTitle"></h2>
+            <p id="memoryCopy"></p>
+            <button class="primary-action" id="continueButton" type="button">继续</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="finale" id="finale">
+        <div class="heart-stage" id="heartStage"></div>
+        <div class="finale-copy">
+          <p>
+            从第一张合影，到一家三口；从心动，到婚礼。<br />
+            谢谢你把人生最重要的路，都和我一起走过。<br />
+            老婆，生日快乐哟。我爱你，不将就，是因为那个人是你。
+          </p>
+          <button class="primary-action" id="restartButton" type="button">再走一次</button>
+        </div>
+      </section>
+
+      <div class="touch-controls" id="touchControls">
+        <button data-control="left" type="button" aria-label="向左">←</button>
+        <button data-control="jump" type="button" aria-label="跳跃">↑</button>
+        <button data-control="right" type="button" aria-label="向右">→</button>
+      </div>
+
+      <audio id="finaleMusic" preload="auto" loop>
+        <source src="./不将就.mp3" type="audio/mpeg" />
+        <source src="./李荣浩 - 不将就.flac" type="audio/flac" />
+      </audio>
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
